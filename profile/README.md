@@ -1,40 +1,35 @@
 # mailcellar
 
-Local backups of Gmail accounts, kept as an archive you control: back mail up
-in [Got Your Back](https://github.com/GAM-team/got-your-back)'s format, remove
-duplicates, move old mail out of Gmail while the backup keeps it, put it back
-when it's needed, and report on what's there.
+**Your own checked copy of your email, and room in your mailbox.**
 
-## The project
+mailcellar is a command-line tool for people who want their mail on their
+own disk as well as on a server they don't control. It keeps an
+incremental, checked backup of Gmail, Google Workspace and any IMAP
+mailbox, then takes old mail out of the mailbox by rules you review, for
+space or a tidier mailbox. Offloaded mail stays in the backup, where you can
+search it, read it, export it and put it back.
 
-**[mailcellar/mailcellar](https://github.com/mailcellar/mailcellar)** is one
-Python package behind one `mailcellar` command:
+It runs on your own computer, on macOS and Linux, with no service in
+between. Backups use [Got Your Back](https://github.com/GAM-team/got-your-back)'s
+format, so an existing gyb backup carries on where it is. Anything that
+changes the mailbox is a dry run until you add a flag, and nothing is ever
+deleted permanently. mailcellar is free and open source, and in beta:
+commands may still change before 1.0.
 
-| Command | What it does |
-| --- | --- |
-| `backup`, `count`, `meta`, `verify` | Incremental backups, a comparison with Gmail, and a check that the files are intact |
-| `dedup` | Find duplicate messages within and across accounts and remove them from Gmail, in stages |
-| `offload` | Take old mail out of Gmail by rule, keeping it in the backup |
-| `restore` | Put backed-up mail back into Gmail |
-| `report` | Storage, bulk mail, volume, threads, labels, correspondents, backup health |
+- **[Documentation](https://mailcellar.github.io/mailcellar/)**: the quick
+  start, the guides and every command
+- **[mailcellar/mailcellar](https://github.com/mailcellar/mailcellar)**: the
+  code, releases, issues and discussions
+- **[PyPI](https://pypi.org/project/mailcellar/)**: `uv tool install mailcellar`
 
-Anything that changes Gmail is a dry run first, then an explicit flag, and
-nothing is ever deleted permanently from Gmail.
-
-## Start here
-
-- [README and quick start](https://github.com/mailcellar/mailcellar#readme)
-- [Guides](https://github.com/mailcellar/mailcellar/tree/main/docs/guide):
-  setting up Google Cloud, migrating from gyb, offloading old mail safely,
-  recovery, troubleshooting
-- [How it fits together](https://github.com/mailcellar/mailcellar/blob/main/docs/architecture.md)
-- [Contributing](https://github.com/mailcellar/mailcellar/blob/main/CONTRIBUTING.md)
+mailcellar is unrelated to the paid macOS app sold as "Mailcellar"
+([how to tell](https://mailcellar.github.io/mailcellar/guide/troubleshooting/#is-this-the-mac-app-called-mailcellar)).
 
 ## Mail is personal data
 
 Issues, pull requests and discussions here are public. Please never post real
-mail, addresses, names, subjects, tokens or `client_secrets.json`; use
-placeholders such as `alex@example.com`. For a security problem, report it
+mail, addresses, names, subjects, passwords, tokens or `client_secrets.json`;
+use placeholders such as `alex@example.com`. For a security problem, report it
 privately: see
 [SECURITY.md](https://github.com/mailcellar/mailcellar/blob/main/SECURITY.md).
 
@@ -43,4 +38,3 @@ privately: see
 Licensed under the Apache License 2.0. mailcellar is a separate project from
 Got Your Back and is not affiliated with or endorsed by Google or the gyb
 project. Gmail and Google Workspace are trademarks of Google LLC.
-
